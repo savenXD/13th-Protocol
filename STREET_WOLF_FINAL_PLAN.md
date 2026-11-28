@@ -101,7 +101,7 @@ Status key: **Live** (works today) · **Demo** (mocked) · **Planned** · **TODO
 | 2.10 | Daily Engagement Queue: AI picks 15 to 20 relevant posts (public, user-supplied accounts) and drafts a comment for each; daily download of what was done | TODO | Extends 2.9. Human posts them (about 10 minutes) |
 | 2.11 | Sub-replies: keep a thread going on our own posts. Optional auto-send for safe replies, off by default | TODO | Extends 2.4. Principle 2: approval unless enabled |
 | 2.12 | Crisis alert when negative comments spike | TODO | Needs 2.3 |
-| 2.13 | Instagram sidebar section and Connect screen (demo mode: fake account, no Instagram call) | Demo | `/dashboard/instagram`. Real login is official OAuth, never a password (2.1) |
+| 2.13 | Instagram as a campaign platform: pick its features in "Build your stack", campaign tile, Connect screen (demo mode: fake account, no Instagram call) | Demo | `/dashboard/instagram/<campaign id>`. Real login is official OAuth, never a password (2.1) |
 
 *Add new Instagram functionality as new rows here.*
 

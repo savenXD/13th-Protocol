@@ -46,7 +46,7 @@ Already Live (not listed): 1.1 Google Maps scraping, 1.3 CSV import/export, 1.12
 | [ ] | 2.10 | Daily Engagement Queue (15 to 20 comment drafts, daily download) | Dev B | TODO | |
 | [ ] | 2.11 | Sub-replies on our own posts; optional auto-send, off by default | Dev B | TODO | |
 | [ ] | 2.12 | Crisis alert on negative comment spike | Dev B | TODO | |
-| [x] | 2.13 | Instagram sidebar section and demo Connect screen | Dev B | Demo | `feat/module2-ig-sidebar` |
+| [x] | 2.13 | Instagram as a campaign platform: picker, tile, demo Connect screen | Dev B | Demo | `feat/module2-ig-sidebar` |
 
 ## Module 3: Custom Content Generation
 
