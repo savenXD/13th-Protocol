@@ -4,6 +4,7 @@
 // Platforms without screens yet (skeletons) get a placeholder tile per feature, so picking them is never invisible.
 import type { ComponentType } from "react";
 import { Tiles as GoogleMapsTiles } from "@street-wolf/google-maps/web";
+import { Tiles as InstagramTiles } from "@street-wolf/instagram/web";
 import { type BrandName } from "@/components/brand-icon";
 import { SoftTile } from "@/components/dashboard/feature-tile";
 import { platformById } from "@/lib/platforms";
@@ -11,6 +12,7 @@ import type { Campaign } from "@/lib/workspace";
 
 const tiles: Record<string, ComponentType<{ campaign: Campaign }>> = {
   googlemaps: GoogleMapsTiles,
+  instagram: InstagramTiles,
 };
 
 const soon = { live: "Opening soon", building: "In progress", planned: "Coming soon" } as const;

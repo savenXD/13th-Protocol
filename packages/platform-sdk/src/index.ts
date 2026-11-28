@@ -6,7 +6,7 @@
 // they load in one registry file each; platforms never import each other.
 
 /** What a feature does. Outreach and posting are optional parts of a platform, not separate platforms. */
-export type Category = "scrape" | "outreach" | "post";
+export type Category = "scrape" | "outreach" | "post" | "analyze";
 
 /** live = usable today · building = in progress · planned = on the roadmap. Only changes badges and tiles. */
 export type Status = "live" | "building" | "planned";

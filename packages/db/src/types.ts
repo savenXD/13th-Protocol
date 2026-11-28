@@ -40,12 +40,34 @@ export type AuthToken = {
   usedAt: Date | null;
 };
 
-/** Short-lived OAuth state + PKCE verifier while the user is at Google. */
+/** Short-lived OAuth state while the user is at Google (+ PKCE verifier) or at Instagram (campaignId, userId). */
 export type OAuthState = {
   _id: string; // state
   verifier: string;
   next: string;
+  /** Instagram connect only: the campaign being connected and the person who started it. */
+  campaignId?: string;
+  userId?: string;
   expiresAt: Date; // TTL index
+};
+
+/**
+ * A campaign's connected Instagram account (Instagram API with Instagram Login). One per campaign (`_id` = campaignId).
+ * The access token is stored sealed (AES-256-GCM, key from APP_SECRET) and never returned by any API or written to a log.
+ */
+export type InstagramConnection = {
+  _id: string; // campaignId
+  campaignId: string;
+  connectedBy: string; // user id
+  igUserId: string;
+  username: string;
+  accountType: string | null; // BUSINESS | MEDIA_CREATOR
+  tokenSealed: string;
+  scopes: string[];
+  tokenExpiresAt: Date; // long-lived tokens last 60 days; refreshed before they expire
+  tokenRefreshedAt: Date;
+  createdAt: Date;
+  updatedAt: Date;
 };
 
 /** Personal access token for the local scraper app. _id is the sha256 of the token. */

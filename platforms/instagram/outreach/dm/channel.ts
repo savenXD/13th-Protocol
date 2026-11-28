@@ -1,10 +1,10 @@
 import type { OutreachChannel } from "@street-wolf/platform-sdk";
 
-/** Instagram DMs (skeleton). Sending code, its UI (ui/) and any API logic (server/) go in this folder. */
+/** Instagram DMs through the official API (server side, webhooks). Demo mode until the Meta app is connected. */
 export const dmChannel: OutreachChannel = {
   feature: "instagram:dm",
   name: "Instagram DM",
   needs: ["username"],
-  runsIn: "local-worker",
-  status: "planned",
+  runsIn: "server",
+  status: "building",
 };

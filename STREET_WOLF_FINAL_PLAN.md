@@ -89,8 +89,8 @@ Status key: **Live** (works today) · **Demo** (mocked) · **Planned** · **TODO
 
 | ID | Functionality | Status | Notes |
 | --- | --- | --- | --- |
-| 2.1 | Connect account (OAuth, Business/Creator account) | TODO | Dev app, test user first |
-| 2.2 | Secure token storage and refresh | TODO | |
+| 2.1 | Connect account (OAuth, Business/Creator account) | Demo | Code done and route-tested with fake keys. Becomes Live after one real login (needs a free Meta app: docs/INSTAGRAM_SETUP.md) |
+| 2.2 | Secure token storage and refresh | Demo | Sealed in `instagramConnections`, renewed automatically. Becomes Live with 2.1 |
 | 2.3 | Webhooks for new comments and DMs | TODO | |
 | 2.4 | Comment reply drafts and replies on our own posts | TODO | Approval gate |
 | 2.5 | Comment-to-DM (keyword trigger, within allowed window) | TODO | |
@@ -98,6 +98,10 @@ Status key: **Live** (works today) · **Demo** (mocked) · **Planned** · **TODO
 | 2.7 | Publish posts (image, carousel, reel) | TODO | Demo mode default |
 | 2.8 | Pull insights (reach, likes, saves, comments, followers) | TODO | Feeds Module 4 |
 | 2.9 | Drafts of value-adding comments for other posts (human posts them) | TODO | Never auto-post on others' accounts |
+| 2.10 | Daily Engagement Queue: AI picks 15 to 20 relevant posts (public, user-supplied accounts) and drafts a comment for each; daily download of what was done | TODO | Extends 2.9. Human posts them (about 10 minutes) |
+| 2.11 | Sub-replies: keep a thread going on our own posts. Optional auto-send for safe replies, off by default | TODO | Extends 2.4. Principle 2: approval unless enabled |
+| 2.12 | Crisis alert when negative comments spike | TODO | Needs 2.3 |
+| 2.13 | Instagram as a campaign platform: pick its features in "Build your stack", campaign tile, Connect screen (demo mode: fake account, no Instagram call) | Demo | `/dashboard/instagram/<campaign id>`. Real login is official OAuth, never a password (2.1) |
 
 *Add new Instagram functionality as new rows here.*
 
@@ -116,6 +120,10 @@ Status key: **Live** (works today) · **Demo** (mocked) · **Planned** · **TODO
 | 3.7 | Scheduler (best time, queue, approve / reject) | TODO | |
 | 3.8 | Hinglish / local language style option | TODO | |
 | 3.9 | Learning loop: next content uses insights from Module 4 | TODO | |
+| 3.10 | Brand Kit: logo, colors, fonts entered once | TODO | Extends 3.1 |
+| 3.11 | Post designs from brand-kit templates (HTML to image): static, carousel (hook, problem, solution, proof, CTA), story ideas (poll, quiz, question) | TODO | AI writes text and picks layout; it does not draw the image |
+| 3.12 | Designer mode: creative brief per post (slide text, reference style, do and don't) | TODO | |
+| 3.13 | Captions in brand voice with 5 to 10 relevant hashtags and alt text | TODO | Extends 3.6 |
 
 *Add new content functionality as new rows here.*
 
@@ -135,6 +143,8 @@ Status key: **Live** (works today) · **Demo** (mocked) · **Planned** · **TODO
 | 4.8 | Brand score and competitor or niche comparison (public data) | TODO | |
 | 4.9 | Reports and graphs: download as PDF and CSV | TODO | |
 | 4.10 | Live "neural network" dashboard view of the pipeline | TODO | Demo visual |
+| 4.11 | Competitor comparison on public data only: engagement rate, post frequency, format mix, posting time, caption length; content gaps | TODO | Reach and saves of other accounts are never available |
+| 4.12 | One-line plain summary under every graph, plus an "Ask Claude" button | TODO | Same questions work through MCP |
 
 *Add new analysis functionality as new rows here.*
 

@@ -44,10 +44,10 @@ tells `pnpm dev` to start the embedded database.
 
 | Variable | Module | Needed for | Notes |
 | --- | --- | --- | --- |
-| `DRY_RUN` | all | everything that sends or posts | Default `true` (demo mode). Only the exact value `false` turns real sending on. See DECISIONS #14. |
+| `DRY_RUN` | all | everything that sends or posts | Default `true` (demo mode). Only the exact value `false` turns real sending on. Read today (`env.dryRun`, shown on the Instagram screen); nothing sends yet. See DECISIONS #14. |
 | `ANTHROPIC_API_KEY` | 1, 3, 4 | `packages/ai` | Server only. Without it, AI features answer "AI is not configured". |
 | `ANTHROPIC_MODEL` | 1, 3, 4 | `packages/ai` | Optional override; the default is set in `packages/ai/src/client.ts`. |
-| `INSTAGRAM_APP_ID`, `INSTAGRAM_APP_SECRET` | 2 | connect (2.1), token refresh (2.2) | From the Meta developer app. The OAuth redirect will be built from `NEXT_PUBLIC_SITE_URL`, like Google's. |
+| `INSTAGRAM_APP_ID`, `INSTAGRAM_APP_SECRET` | 2 | **read today:** connect (2.1), token storage and refresh (2.2) | The "Instagram app ID/secret" from the Meta app. Redirect URL is `{NEXT_PUBLIC_SITE_URL}/api/instagram/callback`. Steps: [INSTAGRAM_SETUP.md](./INSTAGRAM_SETUP.md). Needs `APP_SECRET` to store the token. |
 | `INSTAGRAM_WEBHOOK_VERIFY_TOKEN` | 2 | webhooks (2.3) | A random string you pick and also enter in the Meta dashboard. |
 | `WHATSAPP_ACCESS_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_BUSINESS_ACCOUNT_ID`, `WHATSAPP_WEBHOOK_VERIFY_TOKEN` | 1.8 | WhatsApp Cloud API | Placeholders until DECISIONS #9 (send method) is closed. |
 
