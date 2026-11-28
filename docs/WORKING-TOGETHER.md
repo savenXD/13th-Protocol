@@ -17,15 +17,16 @@ How two or more people (and AI agents) build different platforms in one repo and
 
 ## Who owns what
 
-One owner per platform folder. Fill this in, keep it current.
+One owner per platform folder. Fill this in, keep it current. For the hackathon, the full split (modules, pages, shared files,
+contracts) is in [TEAM_SPLIT.md](./TEAM_SPLIT.md).
 
 | Area | Folder | Owner |
 | --- | --- | --- |
-| Google Maps (scrape, WhatsApp, ElevenLabs) | `platforms/google-maps/` | _name_ |
-| Instagram | `platforms/instagram/` | _name_ |
-| Reddit | `platforms/reddit/` | _name_ |
-| X | `platforms/x/` | _name_ |
-| MCP server and agent API (later) | `apps/mcp/`, `apps/web/app/api/agent/` | _name_ |
+| Google Maps (scrape, WhatsApp, ElevenLabs) | `platforms/google-maps/` | Dev A |
+| Instagram | `platforms/instagram/` | Dev B |
+| Reddit | `platforms/reddit/` | nobody (out of hackathon scope) |
+| X | `platforms/x/` | nobody (out of hackathon scope) |
+| MCP server and agent API (later) | `apps/mcp/`, `apps/web/app/api/agent/` | Dev B |
 
 Work inside your own folder as much as you can. The lint rules already stop a platform importing another one.
 
