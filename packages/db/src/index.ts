@@ -21,6 +21,7 @@ export type Collections = {
   dailyStats: T.DailyStat;
   jobs: T.Job;
   rateLimits: T.RateLimit;
+  instagramConnections: T.InstagramConnection;
 };
 
 type Cache = { client?: Promise<MongoClient> };

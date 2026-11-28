@@ -359,6 +359,9 @@ importers:
 
   platforms/instagram:
     dependencies:
+      '@street-wolf/db':
+        specifier: workspace:*
+        version: link:../../packages/db
       '@street-wolf/platform-sdk':
         specifier: workspace:*
         version: link:../../packages/platform-sdk
@@ -374,6 +377,9 @@ importers:
       react-dom:
         specifier: '*'
         version: 19.3.0(react@19.3.0)
+      server-only:
+        specifier: '*'
+        version: 0.0.1
     devDependencies:
       '@types/node':
         specifier: ^20
@@ -387,6 +393,9 @@ importers:
       patchright:
         specifier: ^1.55.0
         version: 1.64.2
+      tsx:
+        specifier: ^4.20.0
+        version: 4.23.15
       typescript:
         specifier: ^5
         version: 5.9.3

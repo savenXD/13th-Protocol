@@ -14,6 +14,18 @@ registration (Instagram is not in the scraper download).
 
 ## Log
 
+### 2026-11-29 · real Connect (OAuth), token storage, refresh (2.1, 2.2)
+Did:        `server/graph.ts` (authorize URL, code to short-lived to long-lived token, refresh, profile; 18 tests with a fake fetch),
+            `server/connection.ts` (sealed token in `instagramConnections`, `accessTokenFor` renews it), routes
+            `/api/instagram/{status,connect,callback,disconnect}`, real Connect on the screen (demo fallback only when no Meta keys)
+Verified:   23 route checks against the dev server with fake keys (redirect, forged/replayed state, cancel, wrong browser, bad code,
+            CSRF, roles). NOT verified: a successful login with a real account (needs the Meta app, docs/INSTAGRAM_SETUP.md)
+Decided:    Instagram API with Instagram Login (no Facebook Page); five scopes asked up front so later features need no re-connect
+Touched:    shared: `packages/db` (new `instagramConnections`, optional fields on `OAuthState`), `apps/web/kit/server.ts` (seal, unseal),
+            `apps/web/lib/server/env.ts` (INSTAGRAM_*, DRY_RUN), `.env.example`, `docs/DATABASE.md`, `docs/ENV.md`
+Open:       exact endpoints for comments, DMs, publish, insights and webhooks are checked against Meta's docs when each is built;
+            webhooks need a public HTTPS address (docs/INSTAGRAM_SETUP.md, section 2)
+
 ### 2026-11-29 · Instagram inside the campaign, official API, demo mode
 Did:        manifest rewritten (comments, dm, engage, post, insights; scrape kept but "not available"); `web.ts`, tile and
             `ui/instagram-home.tsx` added; route `apps/web/app/dashboard/instagram/[id]`; tile registered in `platform-tiles.tsx`;

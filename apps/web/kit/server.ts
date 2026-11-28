@@ -4,5 +4,6 @@ import "server-only";
 
 export { requireRole } from "@/lib/server/access";
 export { api, bad, body, conflict, forbidden, HttpError, notFound, ok, uuid } from "@/lib/server/http";
+export { seal, unseal } from "@/lib/server/crypto";
 export { rateLimit } from "@/lib/server/ratelimit";
 export { requireBrowserUser, requireUser } from "@/lib/server/session";
