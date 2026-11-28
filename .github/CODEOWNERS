@@ -1,0 +1,29 @@
+# Who is asked to review what. Replace @DEV_A_USERNAME and @DEV_B_USERNAME with real GitHub usernames (docs/TEAM_SPLIT.md).
+# The last matching line wins. Review is requested automatically; it is not required (see CONTRIBUTING.md, repo settings).
+
+# Default: both
+*                                   @DEV_A_USERNAME @DEV_B_USERNAME
+
+# Dev A: Module 1, Module 3, packages/ai
+/platforms/google-maps/             @DEV_A_USERNAME
+/packages/ai/                       @DEV_A_USERNAME
+
+# Dev B: Module 2, Module 4, MCP
+/platforms/instagram/               @DEV_B_USERNAME
+/packages/ai/src/insights.ts        @DEV_B_USERNAME
+/apps/mcp/                          @DEV_B_USERNAME
+/docs/API_FOR_MCP.md                @DEV_B_USERNAME
+/docs/MCP.md                        @DEV_B_USERNAME
+
+# Shared files: both are asked (docs/TEAM_SPLIT.md, "Shared files")
+/packages/db/                       @DEV_A_USERNAME @DEV_B_USERNAME
+/packages/platform-sdk/             @DEV_A_USERNAME @DEV_B_USERNAME
+/apps/web/lib/platforms.ts          @DEV_A_USERNAME @DEV_B_USERNAME
+/apps/web/lib/presets.ts            @DEV_A_USERNAME @DEV_B_USERNAME
+/apps/web/lib/workspace.tsx         @DEV_A_USERNAME @DEV_B_USERNAME
+/apps/web/lib/server/env.ts         @DEV_A_USERNAME @DEV_B_USERNAME
+/apps/web/kit/                      @DEV_A_USERNAME @DEV_B_USERNAME
+/apps/web/components/dashboard/platform-tiles.tsx  @DEV_A_USERNAME @DEV_B_USERNAME
+/apps/web/package.json              @DEV_A_USERNAME @DEV_B_USERNAME
+/pnpm-lock.yaml                     @DEV_A_USERNAME @DEV_B_USERNAME
+/.github/                           @DEV_A_USERNAME @DEV_B_USERNAME
