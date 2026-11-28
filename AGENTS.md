@@ -56,6 +56,23 @@ Packages depend on nothing in this repo except other packages.
 9. **Every campaign API handler** calls `requireBrowserUser` (or `requireUser` for scraper tokens) then `requireRole` before
    touching data. Non-members get 404, never 403.
 
+## Working with others (read this if you are not the only one in the repo)
+
+Two or more people (and AI agents) build different platforms here at the same time. To stay aligned:
+
+* **Stay in your platform's folder.** One owner per `platforms/<name>/`; the tools stop platforms importing each other.
+* **Google Maps owns WhatsApp and ElevenLabs** (`platforms/google-maps/outreach/whatsapp|elevenlabs`). The phone numbers it scrapes
+  feed them. Other platforms do not import them.
+* **Build every action so an agent can drive it later.** The product will be used from Claude Code through MCP: a function behind
+  an API route, typed input and output, long work as jobs, anything that reaches a person as prepare then approve then send.
+  The rules are in [docs/MCP.md](docs/MCP.md). Nothing MCP is built yet; write platform code so it fits.
+* **Storage is local and zero-setup.** `pnpm dev` starts an embedded database on your machine (data in `.data/mongo`). Share the
+  schema (`packages/db`), not the data. See [docs/LOCAL-DEV.md](docs/LOCAL-DEV.md).
+* **Write your context down.** Each platform folder has a `README.md` (what it is) and a `CONTEXT.md` (running log, newest first).
+  Decisions go in `docs/DECISIONS.md`, data shapes in `docs/DATABASE.md`, tools in `docs/MCP.md`.
+  How, and where each kind of note goes: [docs/WORKING-TOGETHER.md](docs/WORKING-TOGETHER.md).
+* **Before you finish:** `pnpm check`, and update the docs your change touches.
+
 ## Where does new code go?
 
 | You are adding… | Put it in |
@@ -73,8 +90,8 @@ Packages depend on nothing in this repo except other packages.
 
 ```bash
 pnpm install
-pnpm db:dev          # throwaway local MongoDB (port 27017; nothing kept unless PERSIST=1)
-pnpm dev             # http://localhost:3000
+pnpm dev             # zero setup: writes apps/web/.env.local if missing, starts the embedded local DB (kept in .data/mongo), runs the app
+pnpm db:dev          # just the embedded local MongoDB (throwaway unless PERSIST=1); `pnpm dev:web` runs the app without it
 pnpm check           # platform wiring + typecheck + lint + unit tests, for every package. Run before you finish.
 pnpm e2e             # API suite        } need a running server on a THROWAWAY database:
 pnpm e2e:browser     # browser suite    } EPHEMERAL=1 PORT=27099 node scripts/dev-db.mjs, then
@@ -104,3 +121,6 @@ the above on every push.
 * [docs/DECISIONS.md](docs/DECISIONS.md): why things are the way they are. Read before changing a rule above.
 * [docs/ROADMAP.md](docs/ROADMAP.md): structural work planned before the next platforms.
 * [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md): shipping it.
+* [docs/WORKING-TOGETHER.md](docs/WORKING-TOGETHER.md): ownership, shared files, how to record context, alignment checklist.
+* [docs/MCP.md](docs/MCP.md): how agents (Claude Code) will drive Street Wolf, and how to write code that is ready for it.
+* [docs/LOCAL-DEV.md](docs/LOCAL-DEV.md): running locally, where data is stored, sharing the schema between people.

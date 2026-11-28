@@ -50,6 +50,16 @@ export const presets: PresetDef[] = [
 /** Campaigns made before presets existed have none: they are all Google Maps campaigns, so B2B. */
 export const presetById = (id: string | undefined) => presets.find((p) => p.id === id) ?? presets[0];
 
+/**
+ * New campaigns pick platforms directly (components/new-campaign/platforms-step.tsx); the preset is derived from them:
+ * any Google Maps feature means B2B, otherwise social-only campaigns are D2C.
+ */
+export function presetFor(featureIds: string[]): CampaignPreset {
+  const used = new Set(featureIds.map((id) => featureById(id)?.platform.id));
+  if (used.has("googlemaps") || used.size === 0) return "b2b";
+  return "d2c";
+}
+
 // Presets may only name platforms and features that exist (see lib/platforms.ts). Fails at load, so at build time too.
 {
   const problems: string[] = [];

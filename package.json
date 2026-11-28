@@ -2,7 +2,8 @@
   "name": "street-wolf",
   "private": true,
   "scripts": {
-    "dev": "turbo dev",
+    "dev": "node scripts/dev.mjs",
+    "dev:web": "turbo dev",
     "build": "turbo build",
     "check": "node scripts/check-platforms.mjs && turbo typecheck lint test",
     "check:platforms": "node scripts/check-platforms.mjs",

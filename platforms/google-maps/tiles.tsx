@@ -1,7 +1,7 @@
 "use client";
 
 import { type Campaign } from "@/kit/store";
-import { CallTile } from "./outreach/calling/tile";
+import { CallTile } from "./outreach/elevenlabs/tile";
 import { WhatsAppTile } from "./outreach/whatsapp/tile";
 import { ScrapeTile } from "./scrape/ui/tile";
 

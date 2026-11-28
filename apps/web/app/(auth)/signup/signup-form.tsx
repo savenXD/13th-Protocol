@@ -1,10 +1,14 @@
 "use client";
 
+import { Terminal } from "lucide-react";
 import { useState } from "react";
 import { BrandIcon } from "@/components/brand-icon";
 import { GoogleLogo } from "@/components/google-button";
 import { Button } from "@/components/ui/button";
 import { Input, Label } from "@/components/ui/input";
+
+// Next inlines NODE_ENV at build time, so the developer button doesn't exist in production bundles.
+const dev = process.env.NODE_ENV !== "production";
 
 export function SignupForm({ next }: { next: string }) {
   const [email, setEmail] = useState("");
@@ -23,6 +27,15 @@ export function SignupForm({ next }: { next: string }) {
       setGoogling(false);
       setMessage("Google sign-in isn't switched on yet. Use the email link below.");
     }
+  }
+
+  async function asDeveloper() {
+    setMessage("");
+    const r = await fetch("/api/auth/dev", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ next }) }).catch(() => null);
+    const data = await r?.json().catch(() => null);
+    // Full navigation so the app loads with the new session cookie.
+    if (r?.ok) window.location.assign(data?.next ?? "/dashboard");
+    else setMessage("Developer sign-in is only available when running locally.");
   }
 
   async function withEmail(e: React.FormEvent) {
@@ -78,6 +91,14 @@ export function SignupForm({ next }: { next: string }) {
       <p className="text-xs text-neutral-400">
         Prefer your own server? <BrandIcon name="github" className="inline size-3" /> Self-host it, same app.
       </p>
+      {dev && (
+        <button
+          onClick={asDeveloper}
+          className="fixed bottom-5 right-5 flex items-center gap-1.5 rounded-full border border-dashed border-neutral-300 bg-white px-3 py-1.5 font-mono text-xs text-neutral-500 shadow-sm hover:border-neutral-950 hover:text-neutral-950"
+        >
+          <Terminal className="size-3.5" /> Developer sign-in
+        </button>
+      )}
     </div>
   );
 }

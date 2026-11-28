@@ -35,3 +35,21 @@ never another platform.
   list first (see docs/ARCHITECTURE.md, "Adding Instagram, Reddit, LinkedIn…").
 * Scraping and DMs need a logged-in Reddit account in the local scraper's browser. How that account is connected and kept
   safe from bans is not decided.
+
+## Aligned with the rest
+
+What every platform shares, so Reddit fits next to Google Maps and works with the others later:
+
+* **Its own world.** Its own scraper, screens and manual controls live here and look the way Reddit needs. Only the backbone is
+  shared: campaigns, lead storage, jobs, labels and stats. Never import another platform.
+* **Same shape of data.** Scraped items become `ScrapedRow`s (`sourceId` + `cells` keyed by `fields.ts`). Leads and jobs carry
+  `reddit` as their source, so Reddit data sits in the same collections as everyone else's without touching it.
+* **Ready for MCP.** The product will be driven from Claude Code through MCP. Keep every action a typed function behind an API
+  route, long work as jobs, and anything that reaches a person as prepare, approve, send. The rules and the expected tool
+  names (`reddit_find_threads`, `reddit_send_dm`, `reddit_post`) are in [../../docs/MCP.md](../../docs/MCP.md).
+* **Local storage, shared schema.** Run `pnpm dev`; the database is embedded and local. New fields go in `packages/db`, optional,
+  and are written up in `docs/DATABASE.md`. See [../../docs/LOCAL-DEV.md](../../docs/LOCAL-DEV.md).
+* **Phone numbers belong to Google Maps.** WhatsApp and ElevenLabs live in `platforms/google-maps/outreach/`. This platform
+  reaches people on Reddit itself.
+* **Record your context.** Keep [CONTEXT.md](./CONTEXT.md) current (running log, newest first) and the README in each
+  sub-folder accurate. Where each kind of note goes: [../../docs/WORKING-TOGETHER.md](../../docs/WORKING-TOGETHER.md).

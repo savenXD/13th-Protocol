@@ -3,20 +3,18 @@
 import { ArrowLeft } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { FeaturesStep } from "@/components/new-campaign/features-step";
 import { NameStep } from "@/components/new-campaign/name-step";
-import { PresetStep } from "@/components/new-campaign/preset-step";
+import { PlatformsStep } from "@/components/new-campaign/platforms-step";
 import { PurposeStep } from "@/components/new-campaign/purpose-step";
 import { TeamStep } from "@/components/new-campaign/team-step";
 import { Button } from "@/components/ui/button";
+import { presetFor } from "@/lib/presets";
 import { cn } from "@/lib/utils";
 import { useWorkspace } from "@/lib/workspace";
-import { presetById } from "@/lib/presets";
-import type { CampaignPreset } from "@street-wolf/db";
 
 // Steps in order. To add one: a component in components/new-campaign, an entry here, a branch below.
-const STEPS = ["name", "purpose", "preset", "features", "team"] as const;
-const WIDE = new Set<(typeof STEPS)[number]>(["preset", "features"]);
+const STEPS = ["name", "purpose", "platforms", "team"] as const;
+const WIDTH: Partial<Record<(typeof STEPS)[number], string>> = { platforms: "max-w-7xl" };
 
 export default function NewCampaignPage() {
   const router = useRouter();
@@ -24,34 +22,27 @@ export default function NewCampaignPage() {
   const [step, setStep] = useState(0);
   const [name, setName] = useState("");
   const [purpose, setPurpose] = useState("");
-  // B2B is the only preset today, so it starts picked with its suggested features.
-  const [preset, setPreset] = useState<CampaignPreset | null>("b2b");
-  const [picked, setPicked] = useState<string[]>(() => [...presetById("b2b").defaults]);
+  // Google Maps scraping is the one live feature, so it starts picked.
+  const [picked, setPicked] = useState<string[]>(["googlemaps:scrape"]);
   const [team, setTeam] = useState<string[]>([]);
 
   const current = STEPS[step];
   const canContinue = {
     name: name.trim().length > 0,
     purpose: purpose.trim().length > 0,
-    preset: preset !== null,
-    features: picked.length > 0,
+    platforms: picked.length > 0,
     team: true,
   }[current];
-  const toggle = (id: string) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
-  // Picking a (different) preset resets the switches to its suggestions; going back and keeping the same one keeps your edits.
-  const choosePreset = (id: CampaignPreset) => {
-    if (id !== preset) setPicked([...presetById(id).defaults]);
-    setPreset(id);
-  };
 
   function finish() {
-    addCampaign({ name: name.trim(), purpose: purpose.trim(), preset: preset ?? "b2b", features: picked, team });
+    // The preset is derived from the platforms picked (kept on the campaign for older screens and filters).
+    addCampaign({ name: name.trim(), purpose: purpose.trim(), preset: presetFor(picked), features: picked, team });
     router.push("/dashboard");
   }
 
   const next = () => (step === STEPS.length - 1 ? finish() : setStep(step + 1));
   if (!ready || !signedIn) return null;
-  const width = WIDE.has(current) ? "max-w-4xl" : "max-w-xl";
+  const width = WIDTH[current] ?? "max-w-xl";
 
   return (
     <div className="flex flex-1 flex-col">
@@ -64,8 +55,7 @@ export default function NewCampaignPage() {
       <div className={cn("mx-auto w-full flex-1 px-6 py-14", width)}>
         {current === "name" && <NameStep name={name} setName={setName} onEnter={() => canContinue && next()} />}
         {current === "purpose" && <PurposeStep purpose={purpose} setPurpose={setPurpose} />}
-        {current === "preset" && <PresetStep preset={preset} choose={choosePreset} />}
-        {current === "features" && <FeaturesStep preset={preset ?? "b2b"} picked={picked} toggle={toggle} />}
+        {current === "platforms" && <PlatformsStep picked={picked} setPicked={setPicked} />}
         {current === "team" && <TeamStep team={team} setTeam={setTeam} />}
       </div>
 

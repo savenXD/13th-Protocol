@@ -48,3 +48,24 @@ several platforms to mix. Campaigns without a preset are treated as B2B (they al
   official Cloud API (paid, templates). Ask before building it. Its channel says `runsIn: "undecided"`.
 * **How B2C differs from D2C.**
 * **Connecting Instagram/Reddit/X accounts** to the local app safely (needed for DMs and posting).
+
+### 10. Zero-setup local storage (2026-11-28)
+`pnpm dev` writes `apps/web/.env.local` if missing, starts the embedded MongoDB (data kept in `.data/mongo`) and runs the app, so
+nobody installs or configures a database. Each person has their own database; what is shared is the schema in `packages/db`.
+Changing the database engine was considered and rejected for now: auth, sessions, jobs, rate limits and the email outbox are all
+written against MongoDB. *Revisit if:* the embedded engine can't run on a team member's machine. See docs/LOCAL-DEV.md.
+
+### 11. WhatsApp and ElevenLabs stay inside Google Maps (2026-11-28)
+They run on the phone numbers Google Maps scrapes, so they live in `platforms/google-maps/outreach/whatsapp` and `.../elevenlabs`
+(the latter renamed from `calling/` so the folder is named for the service). No shared channels package for now. Feature id
+`googlemaps:call` is unchanged. *Revisit if:* another platform needs the same channel (see #3).
+
+### 12. Platforms are built to be driven by an agent through MCP (2026-11-28)
+Product direction: Street Wolf is used from coding agents (Claude Code) via an MCP server that calls the same HTTP API as the
+dashboard and scraper. Nothing is built yet; docs/MCP.md sets the rules every platform follows now (typed functions behind API
+routes, long work as jobs, prepare-approve-send for anything that reaches a person, token plus role auth).
+
+### 13. Campaigns pick platforms and features directly (2026-11-28)
+The "Who do you sell to?" preset step is gone from the new-campaign flow. People choose platforms and the features of each on one
+screen; the stored `preset` is derived from them (`presetFor` in `apps/web/lib/presets.ts`) so older screens keep working.
+

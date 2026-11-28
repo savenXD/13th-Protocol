@@ -6,7 +6,7 @@ Find local businesses by niche and city, then reach them. The **B2B** preset use
 | --- | --- | --- | --- |
 | Scraping | `googlemaps:scrape` | live | `scrape/` |
 | WhatsApp outreach | `googlemaps:whatsapp` | in progress | `outreach/whatsapp/` (today: pamphlets and click-to-chat from the phone page) |
-| AI calling (ElevenLabs) | `googlemaps:call` | planned | `outreach/calling/` |
+| AI calling (ElevenLabs) | `googlemaps:call` | planned | `outreach/elevenlabs/` |
 
 ## Files
 
@@ -41,7 +41,7 @@ outreach/
   mobile/mobile-outreach.tsx  phone page (/m/...): call and WhatsApp buttons, labels, call summary, ATC
   whatsapp/                 channel.ts (needs: phone · runs in: undecided), pamphlets (ready messages and a price image),
                             tile. Next: the sender, once DECISIONS #9 is settled
-  calling/                  channel.ts (needs: phone · runs in: server), tile. Next: the ElevenLabs voice agent
+  elevenlabs/               channel.ts (needs: phone · runs in: server), tile. Next: the ElevenLabs voice agent
 ```
 
 ## How a scrape flows
@@ -70,3 +70,33 @@ API routes that are Google Maps shaped: `app/api/campaigns/[id]/domains/…/plac
 
 `pnpm typecheck` and `pnpm lint` in this folder; `pnpm check` from the root runs everything. Browser e2e
 (`pnpm e2e:browser`) drives this platform's sheet.
+
+## Which folder is which service
+
+Everything that touches a Google Maps lead lives here, including the two services built on its phone numbers.
+
+| Service | Folder | Does | Status |
+| --- | --- | --- | --- |
+| Google Maps | `scrape/` | Finds businesses by niche and city, fills the sheet | live |
+| WhatsApp | `outreach/whatsapp/` | Messages and pamphlets to a lead's phone | in progress |
+| ElevenLabs | `outreach/elevenlabs/` | A voice agent phones each lead | planned |
+| (phone page) | `outreach/mobile/` | Call and WhatsApp buttons, labels, call summary on a phone | live |
+
+The number scraped by `scrape/` is the one WhatsApp messages and ElevenLabs calls go to. It is normalised by
+`packages/core/src/phone.ts`; use that, do not parse phone numbers again.
+
+## Aligned with the rest
+
+* **Its own world.** Scraper, sheet, WhatsApp, ElevenLabs and the phone page are all here and look the way this platform needs.
+  Other platforms (Instagram, Reddit, X) share only the backbone: campaigns, lead storage, jobs, labels and stats.
+* **WhatsApp and ElevenLabs stay in this folder.** Other platforms do not import them. If one ever needs the same channel, raise
+  it first (docs/DECISIONS.md #3).
+* **Ready for MCP.** The product will be driven from Claude Code. Scraping is already job-shaped (`POST /api/jobs`, then the
+  local scraper claims it), which is the pattern to copy. WhatsApp and calling must be prepare, approve, send, with a rate limit
+  and an opt-out check. Expected tool names: `googlemaps_find_leads`, `googlemaps_send_whatsapp`, `googlemaps_call_leads`.
+  Rules: [../../docs/MCP.md](../../docs/MCP.md).
+* **Secrets stay on the server.** Provider keys (ElevenLabs, a WhatsApp API) are read from environment variables in
+  `apps/web/lib/server/env.ts`, never in browser code and never committed.
+* **Local storage, shared schema.** [../../docs/LOCAL-DEV.md](../../docs/LOCAL-DEV.md).
+* **Record your context.** Keep [CONTEXT.md](./CONTEXT.md) current, and the README in each sub-folder accurate.
+  [../../docs/WORKING-TOGETHER.md](../../docs/WORKING-TOGETHER.md) says where each kind of note goes.

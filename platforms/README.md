@@ -33,6 +33,7 @@ Each platform is a workspace package (`@street-wolf/<name>`); `package.json` `ex
 ```
 <name>/
   README.md            how this platform works, end to end (features, files, flows, open questions)
+  CONTEXT.md           running log, newest first: what was done, decided and left open (see docs/WORKING-TOGETHER.md)
   package.json         entry points: ./platform ./fields ./web ./mobile ./server ./worker (only the ones it has)
   tsconfig.json        extends ../tsconfig.base.json
   eslint.config.mjs    platformConfig("<name>") from ../eslint.base.mjs
@@ -47,11 +48,15 @@ Each platform is a workspace package (`@street-wolf/<name>`); `package.json` `ex
     ui/                setup drawer, progress bar, list screens
   sheet/               its lead sheet, if it has its own
   outreach/
-    <channel>/         one folder per way of reaching leads: whatsapp/, calling/, dm/, email/ ...
+    <channel>/         one folder per way of reaching leads: whatsapp/, elevenlabs/, dm/, email/ ...
       channel.ts       OutreachChannel: feature, lead columns it needs, where it runs
   post/
     publisher.ts       Publisher: feature, formats, where it runs
 ```
+
+Every sub-folder (`scrape/`, `outreach/<channel>/`, `post/`) has its own short `README.md`: what it is, what it must stay aligned
+with, and where its notes go. Write platform code so an agent can drive it later through MCP: [docs/MCP.md](../docs/MCP.md).
+Working with more than one person on platforms: [docs/WORKING-TOGETHER.md](../docs/WORKING-TOGETHER.md).
 
 The contract (types only) is `packages/platform-sdk`. Outreach and posting are declared but have no runtime yet; each says where
 it will run (`browser`, `server`, `local-worker`, `undecided`). See `docs/ROADMAP.md`.
