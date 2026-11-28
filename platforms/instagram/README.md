@@ -1,55 +1,43 @@
-# Instagram (skeleton)
+# Instagram
 
-Nothing here runs yet. The folder has the same shape as `platforms/google-maps`, so building a feature means filling in
-the matching folder. Part of the **D2C** preset (coming soon). Rules: [../README.md](../README.md).
+Runs a brand's **own** Instagram account through the **official API** (Module 2 in `STREET_WOLF_FINAL_PLAN.md`). A campaign
+switches features on in "Build your stack"; an Instagram tile then appears on the campaign page and opens
+`/dashboard/instagram/<campaign id>`.
 
-| Feature | Id | Status | Where |
+**Status: demo mode.** The screen works with a fake account kept in the browser; nothing talks to Instagram, sends or posts.
+The real connection is Instagram's own login (OAuth, Business or Creator account): the person signs in on Instagram's page and we
+receive a permission token (stored encrypted). **We never ask for or store an Instagram password.** Password logins and browser
+bots get accounts banned and break Instagram's rules, so they are not part of this platform.
+
+| Feature | Id | Status | Plan |
 | --- | --- | --- | --- |
-| Scraping | `instagram:scrape` | planned | `scrape/` |
-| DMs | `instagram:dm` | planned | `outreach/dm/` |
-| Auto posting | `instagram:post` | planned | `post/` |
+| Comment replies and sub-replies on own posts | `instagram:comments` | demo | 2.4, 2.11 |
+| DM inbox, intent labels, comment-to-DM | `instagram:dm` | demo | 2.3, 2.5, 2.6 |
+| Daily Engagement Queue (drafts for others' posts; a person posts them) | `instagram:engage` | demo | 2.9, 2.10 |
+| Posts and designs (static, carousel, story) | `instagram:post` | demo | 2.7, 3.11 |
+| Insights | `instagram:insights` | demo | 2.8 |
+| Scraping | `instagram:scrape` | not available | kept only because feature ids are forever |
 
 ```
-platform.ts             manifest: the three features above
-fields.ts               columns Instagram can give (username, fullName, followers, following, email, phone, ...) and the scrape setup
-scrape/
-  worker/index.ts       the ScrapeWorker (stub). Real scraping goes in this folder
-  server/               (empty) job input checks, like google-maps/scrape/server/job-input.ts
-  ui/                   (empty) setup screen, list screen
-outreach/dm/channel.ts    the Instagram DM channel: needs username, runs in the local scraper app (planned)
-post/publisher.ts       posting: image, video, text
+platform.ts             manifest: the features above (status "building" = demo mode)
+fields.ts               columns (leftover from the scraping skeleton)
+web.ts                  browser entry: InstagramHome (the campaign's screen) and Tiles (the campaign-page tile)
+ui/instagram-home.tsx   Connect (demo) and the list of switched-on features
+tiles.tsx               the tile
+outreach/dm/channel.ts  DM channel declaration (runs on the server)
+post/publisher.ts       posting declaration (runs on the server)
+scrape/worker/index.ts  stub that throws "isn't built yet"; never registered in the scraper
 ```
 
-When the first feature is built, also add `web.ts` (screens + `Tiles`) and `server.ts`, like Google Maps, and wire them in
-(see the table in ../README.md; `pnpm check:platforms` lists what's missing).
+## Rules for this platform
 
-## Develop
+* Official API only. Replies and posts on **our own** account may be automated, always with approval first (auto-send is an opt-in
+  setting, off by default). **Other people's posts are never commented on automatically:** the Engagement Queue only drafts.
+* Competitor analysis uses public data only (followers, post counts, likes, comments).
+* Demo mode (`DRY_RUN=true`) is the default: docs/DECISIONS.md #14. Tokens: SECURITY.md.
+* Use only `@/kit/*`, `@street-wolf/core/*` and `@street-wolf/platform-sdk`; never another platform.
 
-`pnpm typecheck` and `pnpm lint` in this folder. Use only `@/kit/*`, `@street-wolf/core/*` and `@street-wolf/platform-sdk`;
-never another platform.
+## Next (needs a free Meta developer app: `INSTAGRAM_APP_ID`, `INSTAGRAM_APP_SECRET`, see docs/ENV.md)
 
-## Open questions before building
-
-* Before building: the structural items in `docs/ROADMAP.md` ("Before the second platform").
-* Leads are grouped niche → city today. Instagram's lists are a hashtag or niche, so the `places` level becomes a general
-  list first (see docs/ARCHITECTURE.md, "Adding Instagram, Reddit, LinkedIn…").
-* Scraping and DMs need a logged-in Instagram account in the local scraper's browser. How that account is connected and kept
-  safe from bans is not decided.
-
-## Aligned with the rest
-
-What every platform shares, so Instagram fits next to Google Maps and works with the others later:
-
-* **Its own world.** Its own scraper, screens and manual controls live here and look the way Instagram needs. Only the backbone is
-  shared: campaigns, lead storage, jobs, labels and stats. Never import another platform.
-* **Same shape of data.** Scraped items become `ScrapedRow`s (`sourceId` + `cells` keyed by `fields.ts`). Leads and jobs carry
-  `instagram` as their source, so Instagram data sits in the same collections as everyone else's without touching it.
-* **Ready for MCP.** The product will be driven from Claude Code through MCP. Keep every action a typed function behind an API
-  route, long work as jobs, and anything that reaches a person as prepare, approve, send. The rules and the expected tool
-  names (`instagram_find_profiles`, `instagram_send_dm`, `instagram_post`) are in [../../docs/MCP.md](../../docs/MCP.md).
-* **Local storage, shared schema.** Run `pnpm dev`; the database is embedded and local. New fields go in `packages/db`, optional,
-  and are written up in `docs/DATABASE.md`. See [../../docs/LOCAL-DEV.md](../../docs/LOCAL-DEV.md).
-* **Phone numbers belong to Google Maps.** WhatsApp and ElevenLabs live in `platforms/google-maps/outreach/`. This platform
-  reaches people on Instagram itself.
-* **Record your context.** Keep [CONTEXT.md](./CONTEXT.md) current (running log, newest first) and the README in each
-  sub-folder accurate. Where each kind of note goes: [../../docs/WORKING-TOGETHER.md](../../docs/WORKING-TOGETHER.md).
+OAuth connect route and encrypted token storage (2.1, 2.2) in `server.ts`, then webhooks (2.3), then replies (2.4). Notes go in
+[CONTEXT.md](./CONTEXT.md). Env vars: [../../docs/ENV.md](../../docs/ENV.md).

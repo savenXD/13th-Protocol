@@ -8,10 +8,20 @@ Format and where other notes go: [../../docs/WORKING-TOGETHER.md](../../docs/WOR
 
 ## Current state
 
-Skeleton only. `platform.ts`, `fields.ts`, a stub worker and the DM and posting declarations exist. No screens, no server
-module, no scraper registration yet, so Instagram does not appear in the scraper download.
+Demo mode. Instagram is a pickable platform in "Build your stack" with official-API features; ticking any adds a tile to the
+campaign page that opens a demo Connect screen (`ui/instagram-home.tsx`). No server module, no Instagram calls, no scraper
+registration (Instagram is not in the scraper download).
 
 ## Log
+
+### 2026-11-29 · Instagram inside the campaign, official API, demo mode
+Did:        manifest rewritten (comments, dm, engage, post, insights; scrape kept but "not available"); `web.ts`, tile and
+            `ui/instagram-home.tsx` added; route `apps/web/app/dashboard/instagram/[id]`; tile registered in `platform-tiles.tsx`;
+            `Category` gained `"analyze"` (SDK + picker)
+Decided:    no Instagram password anywhere (OAuth only, see README); status `building` = demo mode; the demo connection is
+            per campaign, in this browser only
+Touched:    shared: `packages/platform-sdk/src/index.ts`, `platform-tiles.tsx`, `platforms-step.tsx`, `sidebar.tsx`, `pnpm-lock.yaml`
+Open:       Meta developer app (free) for OAuth; where encrypted tokens live (new collection, `InstagramConnection` draft type)
 
 ### 2026-11-28 · skeleton and alignment docs
 Did:        folder, manifest and stubs exist; docs added so the platform fits the others and MCP later

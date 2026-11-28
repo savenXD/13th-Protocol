@@ -1,6 +1,6 @@
-"use client";
+﻿"use client";
 
-import { Brain, CalendarDays, Camera, ChartColumn, Inbox, LayoutDashboard } from "lucide-react";
+import { Brain, CalendarDays, ChartColumn, Inbox, LayoutDashboard } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
@@ -9,7 +9,6 @@ import { cn } from "@/lib/utils";
 // `tag` is the honest status from STREET_WOLF_FINAL_PLAN.md: demo = mocked, soon = placeholder page.
 const links = [
   { href: "/dashboard", label: "Campaigns", icon: LayoutDashboard },
-  { href: "/dashboard/instagram", label: "Instagram", icon: Camera, tag: "demo" },
   { href: "/dashboard/brand", label: "Brand Brain", icon: Brain, tag: "soon" },
   { href: "/dashboard/calendar", label: "Content Calendar", icon: CalendarDays, tag: "soon" },
   { href: "/dashboard/inbox", label: "Inbox", icon: Inbox, tag: "soon" },
@@ -18,7 +17,7 @@ const links = [
 
 export function Sidebar() {
   const path = usePathname();
-  const active = (href: string) => (href === "/dashboard" ? path === href || path.startsWith("/dashboard/maps") || path.startsWith("/dashboard/team") : path.startsWith(href));
+  const active = (href: string) => (href === "/dashboard" ? path === href || path.startsWith("/dashboard/maps") || path.startsWith("/dashboard/instagram") || path.startsWith("/dashboard/team") : path.startsWith(href));
   return (
     <nav aria-label="Main" className="hidden w-56 shrink-0 flex-col gap-1 border-r border-neutral-200 p-3 md:flex">
       {links.map(({ href, label, icon: Icon, ...rest }) => (

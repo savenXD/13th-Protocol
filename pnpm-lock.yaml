@@ -362,10 +362,25 @@ importers:
       '@street-wolf/platform-sdk':
         specifier: workspace:*
         version: link:../../packages/platform-sdk
+      lucide-react:
+        specifier: '*'
+        version: 1.62.0(@types/react@19.3.0)(react@19.3.0)
+      next:
+        specifier: '*'
+        version: 16.4.3(@babel/core@7.29.7(supports-color@7.2.0))(@types/node@20.19.43)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+      react:
+        specifier: '*'
+        version: 19.3.0
+      react-dom:
+        specifier: '*'
+        version: 19.3.0(react@19.3.0)
     devDependencies:
       '@types/node':
         specifier: ^20
         version: 20.19.43
+      '@types/react':
+        specifier: ^19
+        version: 19.3.0
       eslint:
         specifier: ^9
         version: 9.39.5(jiti@2.7.0)(supports-color@7.2.0)

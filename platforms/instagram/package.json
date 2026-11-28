@@ -10,13 +10,21 @@
   "exports": {
     "./platform": "./platform.ts",
     "./fields": "./fields.ts",
+    "./web": "./web.ts",
     "./worker": "./scrape/worker/index.ts"
   },
   "dependencies": {
     "@street-wolf/platform-sdk": "workspace:*"
   },
+  "peerDependencies": {
+    "lucide-react": "*",
+    "next": "*",
+    "react": "*",
+    "react-dom": "*"
+  },
   "devDependencies": {
     "@types/node": "^20",
+    "@types/react": "^19",
     "eslint": "^9",
     "patchright": "^1.55.0",
     "typescript": "^5"

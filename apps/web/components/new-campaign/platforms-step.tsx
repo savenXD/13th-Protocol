@@ -1,4 +1,4 @@
-import { Check, Megaphone, Search, Send } from "lucide-react";
+import { ChartColumn, Check, Megaphone, Search, Send } from "lucide-react";
 import type { Category, Status } from "@street-wolf/platform-sdk";
 import { BrandIcon, type BrandName } from "@/components/brand-icon";
 import { platforms } from "@/lib/platforms";
@@ -15,6 +15,7 @@ const categories: { id: Category; label: string; Icon: typeof Search }[] = [
   { id: "scrape", label: "Find", Icon: Search },
   { id: "outreach", label: "Reach", Icon: Send },
   { id: "post", label: "Post", Icon: Megaphone },
+  { id: "analyze", label: "Analyze", Icon: ChartColumn },
 ];
 
 /**
