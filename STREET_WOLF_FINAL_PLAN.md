@@ -89,8 +89,8 @@ Status key: **Live** (works today) · **Demo** (mocked) · **Planned** · **TODO
 
 | ID | Functionality | Status | Notes |
 | --- | --- | --- | --- |
-| 2.1 | Connect account (OAuth, Business/Creator account) | TODO | Dev app, test user first |
-| 2.2 | Secure token storage and refresh | TODO | |
+| 2.1 | Connect account (OAuth, Business/Creator account) | Demo | Code done and route-tested with fake keys. Becomes Live after one real login (needs a free Meta app: docs/INSTAGRAM_SETUP.md) |
+| 2.2 | Secure token storage and refresh | Demo | Sealed in `instagramConnections`, renewed automatically. Becomes Live with 2.1 |
 | 2.3 | Webhooks for new comments and DMs | TODO | |
 | 2.4 | Comment reply drafts and replies on our own posts | TODO | Approval gate |
 | 2.5 | Comment-to-DM (keyword trigger, within allowed window) | TODO | |

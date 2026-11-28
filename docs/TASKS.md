@@ -34,8 +34,8 @@ Already Live (not listed): 1.1 Google Maps scraping, 1.3 CSV import/export, 1.12
 
 | Done | ID | Task | Owner | Status | Branch |
 | --- | --- | --- | --- | --- | --- |
-| [ ] | 2.1 | Connect account (OAuth, Business/Creator) | Dev B | TODO | |
-| [ ] | 2.2 | Secure token storage and refresh | Dev B | TODO | |
+| [ ] | 2.1 | Connect account (OAuth, Business/Creator): built, tick after a real login works | Dev B | Demo | `feat/module2-ig-sidebar` |
+| [ ] | 2.2 | Secure token storage and refresh: built, tick with 2.1 | Dev B | Demo | `feat/module2-ig-sidebar` |
 | [ ] | 2.3 | Webhooks for new comments and DMs | Dev B | TODO | |
 | [ ] | 2.4 | Comment reply drafts and replies on our own posts (approval) | Dev B | TODO | |
 | [ ] | 2.5 | Comment-to-DM (keyword trigger, allowed window) | Dev B | TODO | |

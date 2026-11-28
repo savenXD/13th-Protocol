@@ -45,6 +45,9 @@ All ids are strings. The browser mints UUIDs itself so the screen updates instan
 | `emails` | outbox: `to`, `subject`, `html`, `text`, `status`, `attempts`, `nextAttemptAt` | sent rows TTL 30 days |
 | `jobs` | scrape requests: `tool`, `input`, `status`, `progress`, `leadsFound`, `claimedBy` | permanent |
 | `rateLimits` | fixed-window counters `bucket:key` | TTL |
+| `instagramConnections` | a campaign's connected Instagram account: `_id`=campaignId, `connectedBy`, `igUserId`, `username`, `accountType`, `scopes`, **`tokenSealed`** (AES-256-GCM with `APP_SECRET`; never returned by an API or logged), `tokenExpiresAt` (60 days, renewed when under 20 days left and over 24 h old), `tokenRefreshedAt` | until disconnected |
+
+`oauthStates` also serves Instagram connect: optional `campaignId` and `userId` say which campaign and person started it (single use, 10 min TTL).
 
 **Why leads are one document per row:** a sheet can reach tens of thousands of rows. Embedding rows would hit the 16 MB document
 limit and rewrite the whole sheet per keystroke. As documents, editing one cell writes one document.
@@ -131,6 +134,7 @@ cannot manage the account.
 | `POST /api/jobs`, `GET /api/jobs`, `POST /api/jobs/claim`, `PATCH /api/jobs/:id` | scrape jobs (create, list, worker claim (atomic), progress/finish/stop) |
 | `POST /api/ingest`, `GET /api/ingest/known` | scraper pushes leads (≤1,000 per call, deduped) |
 | `POST /api/internal/outbox` | cron drains the email outbox (`x-cron-secret`) |
+| `GET /api/instagram/status?campaign=`, `GET /api/instagram/connect?campaign=`, `GET /api/instagram/callback`, `POST /api/instagram/disconnect` | Instagram connect (official OAuth; connect and disconnect are admin-only; status never returns a token). See docs/INSTAGRAM_SETUP.md |
 
 **Rate limits (shared across instances, in Mongo):** sign-in email 5 / 15 min per address and 20 / h per IP · verify 60 / 15 min ·
 sheet save 600 / min per user · live sync 240 / min · ingest 240 / min · job claim 60 / min · job create 60 / h · campaign create 30 / h · invites 50 / day · invite accept 30 / 15 min.
