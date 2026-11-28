@@ -11,7 +11,6 @@ import { ProfileDialog } from "./profile-dialog";
 import { ProfileMenu } from "./profile-menu";
 import { ScraperStatus } from "./scraper-status";
 import { ShellActions } from "./shell-actions";
-import { Sidebar } from "./sidebar";
 
 export function Shell({ children }: { children: React.ReactNode }) {
   const { ready, welcomed, signedIn, error, clearError } = useWorkspace();
@@ -47,10 +46,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
             )}
           </div>
         </header>
-        <div className="flex flex-1">
-          {ready && signedIn && <Sidebar />}
-          <main className="flex min-w-0 flex-1 flex-col">{!ready ? <LoadBar /> : signedIn ? children : null}</main>
-        </div>
+        <main className="flex flex-1 flex-col">{!ready ? <LoadBar /> : signedIn ? children : null}</main>
       </div>
       {error && (
         <div role="alert" className="fixed bottom-5 left-1/2 z-[60] flex max-w-md -translate-x-1/2 items-center gap-3 rounded-2xl bg-neutral-950 px-4 py-3 text-sm text-white shadow-xl">

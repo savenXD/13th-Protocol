@@ -20,7 +20,8 @@ Did:        manifest rewritten (comments, dm, engage, post, insights; scrape kep
             `Category` gained `"analyze"` (SDK + picker)
 Decided:    no Instagram password anywhere (OAuth only, see README); status `building` = demo mode; the demo connection is
             per campaign, in this browser only
-Touched:    shared: `packages/platform-sdk/src/index.ts`, `platform-tiles.tsx`, `platforms-step.tsx`, `sidebar.tsx`, `pnpm-lock.yaml`
+Touched:    shared: `packages/platform-sdk/src/index.ts`, `platform-tiles.tsx`, `platforms-step.tsx`, `pnpm-lock.yaml`. A dashboard sidebar was tried and removed: everything for a
+            platform lives inside its own tile and screens, so Instagram and Google Maps stay isolated
 Open:       Meta developer app (free) for OAuth; where encrypted tokens live (new collection, `InstagramConnection` draft type)
 
 ### 2026-11-28 · skeleton and alignment docs
