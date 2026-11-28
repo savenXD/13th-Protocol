@@ -43,6 +43,10 @@ Already Live (not listed): 1.1 Google Maps scraping, 1.3 CSV import/export, 1.12
 | [ ] | 2.7 | Publish posts (image, carousel, reel), demo mode default | Dev B | TODO | |
 | [ ] | 2.8 | Pull insights (reach, likes, saves, comments, followers) | Dev B | TODO | |
 | [ ] | 2.9 | Drafts of value-adding comments for others' posts (human posts them) | Dev B | TODO | |
+| [ ] | 2.10 | Daily Engagement Queue (15 to 20 comment drafts, daily download) | Dev B | TODO | |
+| [ ] | 2.11 | Sub-replies on our own posts; optional auto-send, off by default | Dev B | TODO | |
+| [ ] | 2.12 | Crisis alert on negative comment spike | Dev B | TODO | |
+| [x] | 2.13 | Instagram sidebar section and demo Connect screen | Dev B | Demo | `feat/module2-ig-sidebar` |
 
 ## Module 3: Custom Content Generation
 
@@ -57,6 +61,10 @@ Already Live (not listed): 1.1 Google Maps scraping, 1.3 CSV import/export, 1.12
 | [ ] | 3.7 | Scheduler (best time, queue, approve / reject) | Dev A | TODO | |
 | [ ] | 3.8 | Hinglish / local language style option | Dev A | TODO | |
 | [ ] | 3.9 | Learning loop from Module 4 insights | Dev A | TODO | |
+| [ ] | 3.10 | Brand Kit (logo, colors, fonts) | Dev A | TODO | |
+| [ ] | 3.11 | Post designs from brand-kit templates: static, carousel, story ideas | Dev A | TODO | |
+| [ ] | 3.12 | Designer mode: creative brief per post | Dev A | TODO | |
+| [ ] | 3.13 | Captions with 5 to 10 hashtags and alt text | Dev A | TODO | |
 
 ## Module 4: Analysis
 
@@ -72,6 +80,8 @@ Already Live (not listed): 1.1 Google Maps scraping, 1.3 CSV import/export, 1.12
 | [ ] | 4.8 | Brand score and niche comparison (public data) | Dev B | TODO | |
 | [ ] | 4.9 | Reports and graphs as PDF and CSV | Dev B | TODO | |
 | [ ] | 4.10 | Live "neural network" pipeline view | Dev B | TODO | |
+| [ ] | 4.11 | Competitor comparison on public data, content gaps | Dev B | TODO | |
+| [ ] | 4.12 | Plain summary under each graph, "Ask Claude" button | Dev B | TODO | |
 
 ## MCP server (plan section 5, built last)
 
