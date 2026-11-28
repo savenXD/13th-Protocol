@@ -69,3 +69,12 @@ routes, long work as jobs, prepare-approve-send for anything that reaches a pers
 The "Who do you sell to?" preset step is gone from the new-campaign flow. People choose platforms and the features of each on one
 screen; the stored `preset` is derived from them (`presetFor` in `apps/web/lib/presets.ts`) so older screens keep working.
 
+### 14. Demo mode (`DRY_RUN`) is on by default (2026-11-28)
+Convention for the hackathon modules (STREET_WOLF_FINAL_PLAN.md, principle 3); not implemented yet. Everything that reaches a
+real person or account (WhatsApp, email, Instagram DMs, comment replies, posts) checks `DRY_RUN` on the server, read once in
+`apps/web/lib/server/env.ts`. Only the exact value `false` sends for real; unset, empty or anything else means demo mode. In
+demo mode the full flow still runs (draft → approve → "sent"), the result is stored as demo, and the UI labels it "demo mode".
+Approval is required in both modes. Reason: a demo or a bug must never message real people, and two developers testing at
+once must not post to a real account by accident. *Revisit if:* a feature needs per-channel switches (then add
+`DRY_RUN_<CHANNEL>` and keep `DRY_RUN` as the master switch).
+

@@ -3,7 +3,18 @@ node_modules
 .next-e2e
 dist
 .turbo
+.next-check
 .env
 .env.local
+.env.*
+!.env.example
 *.log
 .data/
+
+# secrets and tokens: never commit (see SECURITY.md)
+*.pem
+*.key
+*.p12
+secrets/
+.vercel
+.claude/settings.local.json
