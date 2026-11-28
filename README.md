@@ -68,6 +68,22 @@ Called
 
 Every label except **Didn't pick** counts as outreach. See `packages/core/src/labels.ts`.
 
+## Hackathon extension (in progress)
+
+We are extending Street Wolf with four modules and an MCP server. The plan, with Live / Demo / Planned status for every
+item, is [STREET_WOLF_FINAL_PLAN.md](STREET_WOLF_FINAL_PLAN.md).
+
+1. **Lead Generation:** Google Maps leads (live) plus brand analysis, lead scoring, personalized messages, and outreach and
+   follow-ups with approval and opt-out.
+2. **Instagram** (official API only): connect an account, comments and DMs, replies with human approval, publishing, insights.
+3. **Content Generation** that doesn't sound like AI: brand voice, an AI-ness checker with auto-rewrite, a 7-day calendar, a scheduler.
+4. **Analysis:** lead funnel, outreach, Instagram and content analysis, weekly insights, PDF/CSV reports.
+5. **MCP server** (built last): a thin layer so Claude can drive Street Wolf through its own APIs.
+
+Demo mode (`DRY_RUN=true`) is the default: nothing is sent or posted for real, and anything mocked is labelled "demo mode".
+Contributing: [CONTRIBUTING.md](CONTRIBUTING.md) · who owns what: [docs/TEAM_SPLIT.md](docs/TEAM_SPLIT.md) · tasks:
+[docs/TASKS.md](docs/TASKS.md) · env vars: [docs/ENV.md](docs/ENV.md).
+
 ## Stack
 
 Next.js 16 · Node · MongoDB · TypeScript · pnpm + Turborepo. Custom auth (email link and Google), a durable email outbox,
