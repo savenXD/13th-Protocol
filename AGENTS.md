@@ -73,6 +73,14 @@ Two or more people (and AI agents) build different platforms here at the same ti
   How, and where each kind of note goes: [docs/WORKING-TOGETHER.md](docs/WORKING-TOGETHER.md).
 * **Before you finish:** `pnpm check`, and update the docs your change touches.
 
+## How we work (hackathon extension)
+
+Read `STREET_WOLF_FINAL_PLAN.md`, pick the next TODO in your module, implement it behind demo mode, update the status table,
+run `pnpm check`. Your module and folders are in [docs/TEAM_SPLIT.md](docs/TEAM_SPLIT.md); stay inside them, and for a shared
+file listed there, stop and tell the person you work for before editing it. Branches, commits and PRs:
+[CONTRIBUTING.md](CONTRIBUTING.md). Env vars: [docs/ENV.md](docs/ENV.md). Never push to or force-push `main`, and never commit
+`.env*` files or keys. The plan's status tables are the one place progress is tracked; `docs/TASKS.md` mirrors them.
+
 ## Where does new code go?
 
 | You are adding… | Put it in |
